@@ -1,6 +1,7 @@
 """Run this script once to generate test fixture files."""
 import openpyxl
 import os
+from PyPDF2 import PdfWriter
 
 
 def create_sample_roster():
@@ -18,5 +19,16 @@ def create_sample_roster():
     print("Created sample_roster.xlsx")
 
 
+def create_sample_exam():
+    writer = PdfWriter()
+    for i in range(15):  # 5个学生，每人3页
+        writer.add_blank_page(width=595, height=842)  # A4
+    os.makedirs("tests/fixtures", exist_ok=True)
+    with open("tests/fixtures/sample_exam.pdf", "wb") as f:
+        writer.write(f)
+    print("Created sample_exam.pdf (15 pages)")
+
+
 if __name__ == "__main__":
     create_sample_roster()
+    create_sample_exam()
